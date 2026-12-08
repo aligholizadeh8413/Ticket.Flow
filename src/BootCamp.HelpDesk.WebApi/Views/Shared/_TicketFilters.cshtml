@@ -1,0 +1,21 @@
+<div class="ticket-search"><svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m20 20-3.5-3.5"></path>
+      </svg><input data-filter="search" type="search" maxlength="200" placeholder="جست‌وجوی عنوان یا توضیحات…" aria-label="جست‌وجوی تیکت"></div>
+<div class="ticket-dropdown">
+  <button type="button" class="ticket-toolbar-btn" id="filterButton" aria-controls="ticketFiltersMenu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 6h16M7 12h10M10 18h4"></path>
+          </svg> فیلترها</button>
+  <div class="ticket-menu ticket-filters-menu" id="ticketFiltersMenu">
+    <label for="statusFilter">وضعیت</label><select id="statusFilter" data-filter="status"><option value="">همه</option><option value="Open">باز</option><option value="InProgress">در حال بررسی</option><option value="Closed">بسته</option></select>
+    <label for="priorityFilter">اولویت</label><select id="priorityFilter" data-filter="priority"><option value="">همه</option><option value="Low">کم</option><option value="Normal">عادی</option><option value="High">زیاد</option><option value="Critical">بحرانی</option></select>
+    <label for="categoryFilter">دسته‌بندی</label><select id="categoryFilter" data-filter="category"><option value="">همه</option><option value="Other">سایر</option><option value="Hardware">سخت‌افزار</option><option value="Software">نرم‌افزار</option><option value="Network">شبکه</option></select>
+    @if (User.IsInRole("Admin"))
+    {
+      <label for="assigneeFilter">کارشناس</label><select id="assigneeFilter" data-filter="assigneeId"><option value="">همه</option></select>
+      <label for="requesterFilter">درخواست‌دهنده</label><select id="requesterFilter" data-filter="requesterId"><option value="">همه</option></select>
+      <label for="siteFilter">واحد سازمانی</label><input id="siteFilter" data-filter="site" maxlength="100">
+    }
+    <button type="button" class="ticket-reset-btn" id="resetFilters">پاک‌کردن فیلترها</button>
+  </div>
+</div>

@@ -1,0 +1,16 @@
+[Bb]in/
+[Oo]bj/
+.vs/
+.idea/
+.DS_Store
+__MACOSX/
+._*
+*.user
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+.env
+.env.*
+App_Data/
+TestResults/

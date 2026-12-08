@@ -1,0 +1,420 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+  background: #f6f8fa;
+  color: #111827;
+}
+
+/* PAGE CONTAINER */
+.auth-container {
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  display: grid;
+  padding: 5px;
+  gap: 0;
+  grid-template-columns: 30% 70%;
+  background: linear-gradient(
+    rgba(255, 255, 255, 0.88),
+    rgba(255, 255, 255, 0.88)
+  );
+}
+
+/* LEFT BANNER */
+.auth-banner {
+  height: 100%;
+  overflow: hidden;
+  border-radius: 2px 0 0 2px;
+}
+
+.auth-banner img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* RIGHT CONTENT AREA */
+.auth-content {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  position: relative;
+  background-color: #ffffff;
+  /* Subtle grid similar to the reference image */
+  background-image:
+    linear-gradient(rgba(226, 229, 232, 0.65) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(226, 229, 232, 0.65) 1px, transparent 1px);
+  background-size: 100px 100px;
+}
+
+/* LOGIN CARD */
+.auth-card {
+  width: 100%;
+  max-width: 500px;
+  padding: 24px 32px 0;
+  background: #ffffff;
+  border: 1px solid #e1e5e9;
+  border-radius: 22px;
+  box-shadow: 0 15px 40px rgba(17, 24, 39, 0.08);
+  overflow: hidden;
+}
+
+/* BRAND */
+
+.brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.brand-logo {
+  width: 35px;
+  height: 35px;
+  display: block;
+  object-fit: contain;
+}
+
+/* HEADER */
+
+.auth-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.auth-header h1 {
+  font-size: 25px;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  color: #111827;
+  margin-bottom: 5px;
+}
+
+.auth-header p {
+  max-width: 360px;
+  margin: 0 auto;
+  font-size: 12px;
+  color: #a6a6a7;
+}
+
+/* FORM */
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #727984;
+}
+
+.form-group input {
+  width: 100%;
+  height: 45px;
+  padding: 0 14px;
+  margin-top: 3px;
+  border: 1px solid #dfe3e7;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #171a1f;
+  font-size: 15px;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.form-group input::placeholder {
+  color: #b1b6bd;
+}
+
+.form-group input:hover {
+  border-color: #cfd4da;
+}
+
+.form-group input:focus {
+  border-color: #1783a2;
+
+  box-shadow: 0 0 0 3px rgba(23, 131, 162, 0.1);
+}
+
+/* LOGIN BUTTON */
+.login-button {
+  width: 100%;
+  height: 52px;
+
+  margin-top: 2px;
+
+  border: none;
+  border-radius: 999px;
+
+  background: linear-gradient(180deg, #343941 0%, #171b21 100%);
+
+  color: #ffffff;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  box-shadow: 0 6px 12px rgba(17, 24, 39, 0.16);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.login-button:hover {
+  transform: translateY(-1px);
+
+  box-shadow: 0 9px 18px rgba(17, 24, 39, 0.2);
+}
+
+.login-button:active {
+  transform: translateY(0);
+}
+
+.login-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* SOCIAL LOGIN */
+
+.social-login {
+  width: 100%;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  gap: 12px;
+
+  margin-top: 18px;
+}
+
+.social-button {
+  height: 50px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  border: 1px solid #e0e3e6;
+  border-radius: 999px;
+
+  background: #ffffff;
+
+  color: #24282d;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.social-button img {
+  width: 20px;
+  height: 20px;
+
+  object-fit: contain;
+
+  display: block;
+}
+
+.social-button:hover {
+  background: #fafbfc;
+
+  border-color: #d0d5da;
+
+  transform: translateY(-1px);
+
+  box-shadow: 0 4px 10px rgba(17, 24, 39, 0.06);
+}
+
+.social-button:active {
+  transform: translateY(0);
+}
+
+/* SIGNUP AREA */
+.signup-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 76px;
+  padding: 18px 15px;
+  font-size: 14px;
+  color: #8a919b;
+}
+
+.signup-link a {
+  color: #1d2228;
+
+  font-weight: 600;
+
+  text-decoration: none;
+
+  transition: color 0.2s ease;
+}
+
+.signup-link a:hover {
+  color: #1783a2;
+}
+
+/*
+   RESPONSIVE
+  */
+
+@media (max-width: 1050px) {
+  .auth-container {
+    grid-template-columns: 35% 65%;
+  }
+
+  .auth-content {
+    padding: 30px;
+  }
+
+  .auth-card {
+    max-width: 500px;
+  }
+}
+
+@media (max-width: 800px) {
+  .auth-container {
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+    padding: 0;
+    background: #ffffff;
+  }
+
+  .auth-banner {
+    display: none;
+  }
+
+  .auth-content {
+    min-height: 100vh;
+
+    padding: 25px 18px;
+
+    background-image: none;
+  }
+
+  .auth-card {
+    max-width: 500px;
+
+    padding-top: 30px;
+
+    border-radius: 18px;
+
+    box-shadow: 0 10px 30px rgba(17, 24, 39, 0.07);
+  }
+}
+
+@media (max-width: 500px) {
+  .auth-content {
+    padding: 16px;
+  }
+
+  .auth-card {
+    padding: 28px 20px 0;
+  }
+
+  .brand-logo {
+    width: 44px;
+    height: 44px;
+  }
+
+  .auth-header h1 {
+    font-size: 24px;
+  }
+
+  .auth-header p {
+    font-size: 14px;
+  }
+
+  .social-login {
+    grid-template-columns: 1fr;
+  }
+
+  .signup-link {
+    flex-direction: column;
+
+    gap: 4px;
+  }
+}
+
+/* Localized inline validation; existing layout, fonts and colors are preserved. */
+.auth-field-error {
+  color: #dc2626;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: start;
+}
+.auth-field-error[hidden] {
+  display: none;
+}
+.form-group input[aria-invalid="true"] {
+  border-color: #dc2626;
+}
+
+/* Persian font for authentication pages */
+html[lang="fa"] body {
+  font-family:
+    "Rokh",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+}
+
+/* Form controls do not always inherit the body font */
+html[lang="fa"] input,
+html[lang="fa"] button,
+html[lang="fa"] select,
+html[lang="fa"] textarea {
+  font-family: inherit;
+}

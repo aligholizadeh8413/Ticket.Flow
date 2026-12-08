@@ -1,0 +1,60 @@
+@{
+    var admin = User.IsInRole("Admin");
+    ViewData["Title"] = admin ? "تیکت‌ها" : "تیکت‌های ارجاع‌شده";
+}
+<section class="content-wrapper tickets-page" id="ticketPage">
+  <div class="tickets-header">
+    <div><h1>@ViewData["Title"]</h1><p>مدیریت و پیگیری درخواست‌های پشتیبانی</p></div>
+    <div class="tickets-stats">
+      <div class="ticket-stat">
+        <span class="ticket-stat-value" id="ticketTotal">0</span>
+        <span class="ticket-stat-label">همهٔ تیکت‌ها</span>
+      </div>
+
+      <div class="ticket-stat">
+        <span class="ticket-stat-value ticket-stat-red" id="ticketNotFixed">0</span>
+        <span class="ticket-stat-label">باز</span>
+      </div>
+
+      <div class="ticket-stat">
+        <span class="ticket-stat-value ticket-stat-blue" id="ticketInProgress">0</span>
+        <span class="ticket-stat-label">در حال بررسی</span>
+      </div>
+
+      <div class="ticket-stat">
+        <span class="ticket-stat-value ticket-stat-green" id="ticketResolved">0</span>
+        <span class="ticket-stat-label">بسته</span>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="tickets-toolbar">
+    @await Html.PartialAsync("_TicketFilters")
+    <div class="tickets-toolbar-actions">
+      <button id="ticketRefreshBtn" type="button" class="ticket-toolbar-btn"><svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 11a8 8 0 1 0-2.34 5.66"></path>
+          <path d="M20 4v7h-7"></path>
+        </svg> تازه‌سازی</button>
+      @if (admin)
+      {
+        <button id="ticketCreateBtn" type="button" class="ticket-primary-btn"><svg viewBox="0 0 24 24">
+          <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg> تیکت جدید</button>
+      }
+    </div>
+  </div>
+  <div class="tickets-table-wrap" id="ticketsTableView">
+    <table class="tickets-table">
+      <thead><tr><th class="ticket-id-col">شماره</th><th>عنوان تیکت</th><th>واحد</th><th>درخواست‌دهنده</th><th>وضعیت</th><th>اولویت</th><th>دسته‌بندی</th><th>تاریخ ثبت</th><th>عملیات</th></tr></thead>
+      <tbody id="ticketsTableBody"></tbody>
+    </table>
+  </div>
+  <p class="tickets-message" id="ticketsEmpty" hidden>تیکتی مطابق جست‌وجو پیدا نشد.</p>
+  <p class="tickets-message tickets-error" id="ticketsError" role="alert" hidden></p>
+  @await Html.PartialAsync("_Pagination")
+</section>
+@await Html.PartialAsync("_TicketDialog", false)
+@section Scripts {
+  <script src="/js/tickets.js" defer></script>
+}

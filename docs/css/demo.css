@@ -1,0 +1,43 @@
+.demo-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .6rem 1rem;
+  padding: .7rem 1rem;
+  margin: .25rem .4rem;
+  background: var(--bg-card);
+  color: var(--text-body);
+  border: 1px solid var(--border-subtle);
+  border-radius: .75rem;
+  font-size: .85rem;
+}
+.demo-banner p { margin: 0; }
+.demo-controls, .demo-controls nav, .demo-entry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem;
+}
+.demo-role {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .4rem .8rem;
+  border: 1px solid var(--border-search, #d6dbe2);
+  border-radius: .5rem;
+  background: var(--bg-subtle, #f8fafc);
+  color: var(--text-body, #1d2733);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.demo-role:hover { background: var(--bg-hover, #e6edf2); }
+.demo-role[aria-current="page"], .demo-entry .demo-role {
+  background: #1b303d;
+  border-color: #1b303d;
+  color: #fff;
+}
+.demo-entry { justify-content: center; padding-block: .2rem; }
+.demo-welcome { text-align: center; line-height: 1.8; }
+.demo-welcome p { margin: .8rem auto; color: #465361; font-size: .9rem; }

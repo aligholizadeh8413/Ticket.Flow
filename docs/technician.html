@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>&#x62A;&#x6CC;&#x6A9;&#x62A;&#x200C;&#x647;&#x627;&#x6CC; &#x627;&#x631;&#x62C;&#x627;&#x639;&#x200C;&#x634;&#x62F;&#x647; | BootCamp.HelpDesk</title>
+  <link rel="icon" href="./icons/tab-icon.png">
+  <script>
+    try { document.documentElement.dataset.navPinned = String(localStorage.getItem("Aiodesk-sidebar-pinned") === "1"); } catch {}
+  </script>
+  <script src="./js/theme.js"></script>
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/navigation.css">
+  <link rel="stylesheet" href="./css/tickets.css">
+  <link rel="stylesheet" href="./css/helpdesk.css">
+  <link rel="stylesheet" href="./css/demo.css">
+</head>
+<body class="an-layout" data-role="Technician">
+  <div class="an-shell" id="appNavShell">
+    <aside class="an-primary" aria-label="ناوبری اصلی">
+        <div class="an-brand">
+          <a class="Aiodesk-navbar-logo" aria-label="Aiodesk">
+            <span class="Aiodesk-logo-icon" aria-hidden="true"
+              ><span></span><span></span><span></span><span></span
+            ></span>
+            <span class="Aiodesk-logo-text">Aiodesk</span></a
+          >
+          <button
+            type="button"
+            class="an-pin"
+            id="anPinButton"
+            aria-pressed="false"
+            aria-label="باز نگه‌داشتن منو"
+            title="باز نگه‌داشتن منو"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 3h6l-1 6 3 3v2H7v-2l3-3zM12 14v7" />
+            </svg>
+          </button>
+        </div>
+
+      <nav class="an-links">
+        <a class="an-item is-active" href="./technician.html" title="&#x62A;&#x6CC;&#x6A9;&#x62A;&#x200C;&#x647;&#x627;&#x6CC; &#x627;&#x631;&#x62C;&#x627;&#x639;&#x200C;&#x634;&#x62F;&#x647;"><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 5h16v5a2 2 0 0 0 0 4v5H4v-5a2 2 0 0 0 0-4z" />
+              <path d="M9 8v8" /></svg
+            ><span class="an-label">&#x62A;&#x6CC;&#x6A9;&#x62A;&#x200C;&#x647;&#x627;&#x6CC; &#x627;&#x631;&#x62C;&#x627;&#x639;&#x200C;&#x634;&#x62F;&#x647;</span></a>
+
+
+      </nav>
+    </aside>
+  </div>
+  <main class="main-content">
+      <header class="header">
+        <div class="search-sec">
+          <img
+            src="./icons/search.png"
+            class="search-icon"
+            alt=""
+          />
+          <input
+            id="searchInput"
+            type="text"
+            class="search-input"
+            placeholder="جست‌وجو"
+            disabled
+          />
+        </div>
+
+        <div class="header-right">
+          <button
+            id="theme-toggle-btn"
+            class="theme-toggle-btn"
+            type="button"
+            data-theme-toggle
+            aria-label="تغییر تم"
+            title="تغییر تم"
+          >
+
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none">
+              <circle
+                cx="12"
+                cy="12"
+                r="4"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+
+
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+
+          <span class="popover-btn" aria-hidden="true" title="اعلان‌ها"><svg
+                viewBox="0 0 64 64"
+                xmlns="http://www.w3.org/2000/svg"
+                class="lg fill stroke"
+              >
+                <path
+                  d="M2.29709 45.2702C1.47225 46.4716 2.46263 48 4.06598 48H59.934C61.5374 48 62.5278 46.4716 61.7029 45.2702L56.6542 37.9166C54.3776 34.6034 53.1755 30.8108 53.1755 26.945V20.5036C53.1755 10.2839 43.6954 2 32 2C20.3046 2 10.8245 10.2839 10.8245 20.5036V26.945C10.8245 30.8108 9.62239 34.6034 7.34619 37.916L2.29709 45.2702Z"
+                ></path>
+                <path
+                  d="M37.2439 52.9853C36.881 52.9924 36.4683 53.0004 36 53.0004H28.1821C27.6858 53.0004 27.2493 52.9924 26.8663 52.9853C24.8636 52.9484 24.3213 52.9384 24.3213 54.2464C24.3213 58.516 27.7723 62.0009 32.0002 62.0009C36.2281 62.0009 39.679 58.516 39.679 54.2464C39.679 52.9378 39.1433 52.9483 37.2439 52.9853Z"
+                ></path>
+              </svg></span>
+          <span class="popover-btn" aria-hidden="true" title="هشدارها"><svg
+                version="1.1"
+                xmlns="http://www.w3.org/2000/svg"
+                width="800px"
+                height="800px"
+                viewBox="0 0 32 32"
+                xml:space="preserve"
+              >
+                <style type="text/css">
+                  .puchipuchi_een {
+                    fill: #111918;
+                  }
+                </style>
+                <path
+                  class="puchipuchi_een"
+                  d="M30.211,23.98L17.798,3.034c-0.81-1.366-2.787-1.366-3.596,0L1.789,23.98
+          C0.999,25.314,1.96,27,3.51,27h24.98C30.04,27,31.001,25.314,30.211,23.98z M16,24c-1.105,0-2-0.895-2-2c0-1.105,0.895-2,2-2
+          s2,0.895,2,2C18,23.105,17.105,24,16,24z M18,13.377c0,1.075-0.173,2.143-0.513,3.162l-0.171,0.512C17.127,17.618,16.597,18,16,18
+          s-1.127-0.382-1.316-0.949l-0.171-0.512C14.173,15.52,14,14.452,14,13.377v-2.99C14,9.621,14.621,9,15.387,9h1.225
+          C17.379,9,18,9.621,18,10.387V13.377z"
+                />
+              </svg></span>
+        </div>
+      </header>
+      <section class="demo-banner" aria-label="حالت نمایشی">
+        <p><strong>نسخهٔ نمایشی</strong> · داده‌ها فقط در این مرورگر ذخیره می‌شوند.</p>
+        <div class="demo-controls">
+          <nav aria-label="انتخاب نقش"><a href="./admin.html" class="demo-role">مدیر</a>
+<a href="./technician.html" class="demo-role" aria-current="page">کارشناس</a>
+<a href="./employee.html" class="demo-role">کارمند</a></nav>
+          <a href="./" class="demo-role">شروع</a>
+          <button type="button" class="demo-role" id="resetDemo">بازنشانی داده‌ها</button>
+        </div>
+      </section>
+      <section class="content-wrapper tickets-page" id="ticketPage">
+  <div class="tickets-header">
+    <div><h1>&#x62A;&#x6CC;&#x6A9;&#x62A;&#x200C;&#x647;&#x627;&#x6CC; &#x627;&#x631;&#x62C;&#x627;&#x639;&#x200C;&#x634;&#x62F;&#x647;</h1><p>مدیریت و پیگیری درخواست‌های پشتیبانی</p></div>
+    <div class="tickets-stats">
+      <div class="ticket-stat">
+        <span class="ticket-stat-value" id="ticketTotal">0</span>
+        <span class="ticket-stat-label">همهٔ تیکت‌ها</span>
+      </div>
+
+      <div class="ticket-stat">
+        <span class="ticket-stat-value ticket-stat-red" id="ticketNotFixed">0</span>
+        <span class="ticket-stat-label">باز</span>
+      </div>
+
+      <div class="ticket-stat">
+        <span class="ticket-stat-value ticket-stat-blue" id="ticketInProgress">0</span>
+        <span class="ticket-stat-label">در حال بررسی</span>
+      </div>
+
+      <div class="ticket-stat">
+        <span class="ticket-stat-value ticket-stat-green" id="ticketResolved">0</span>
+        <span class="ticket-stat-label">بسته</span>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="tickets-toolbar">
+    <div class="ticket-search"><svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m20 20-3.5-3.5"></path>
+      </svg><input data-filter="search" type="search" maxlength="200" placeholder="جست‌وجوی عنوان یا توضیحات…" aria-label="جست‌وجوی تیکت"></div>
+<div class="ticket-dropdown">
+  <button type="button" class="ticket-toolbar-btn" id="filterButton" aria-controls="ticketFiltersMenu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 6h16M7 12h10M10 18h4"></path>
+          </svg> فیلترها</button>
+  <div class="ticket-menu ticket-filters-menu" id="ticketFiltersMenu">
+    <label for="statusFilter">وضعیت</label><select id="statusFilter" data-filter="status"><option value="">همه</option><option value="Open">باز</option><option value="InProgress">در حال بررسی</option><option value="Closed">بسته</option></select>
+    <label for="priorityFilter">اولویت</label><select id="priorityFilter" data-filter="priority"><option value="">همه</option><option value="Low">کم</option><option value="Normal">عادی</option><option value="High">زیاد</option><option value="Critical">بحرانی</option></select>
+    <label for="categoryFilter">دسته‌بندی</label><select id="categoryFilter" data-filter="category"><option value="">همه</option><option value="Other">سایر</option><option value="Hardware">سخت‌افزار</option><option value="Software">نرم‌افزار</option><option value="Network">شبکه</option></select>
+    <button type="button" class="ticket-reset-btn" id="resetFilters">پاک‌کردن فیلترها</button>
+  </div>
+</div>
+
+    <div class="tickets-toolbar-actions">
+      <button id="ticketRefreshBtn" type="button" class="ticket-toolbar-btn"><svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 11a8 8 0 1 0-2.34 5.66"></path>
+          <path d="M20 4v7h-7"></path>
+        </svg> تازه‌سازی</button>
+    </div>
+  </div>
+  <div class="tickets-table-wrap" id="ticketsTableView">
+    <table class="tickets-table">
+      <thead><tr><th class="ticket-id-col">شماره</th><th>عنوان تیکت</th><th>واحد</th><th>درخواست‌دهنده</th><th>وضعیت</th><th>اولویت</th><th>دسته‌بندی</th><th>تاریخ ثبت</th><th>عملیات</th></tr></thead>
+      <tbody id="ticketsTableBody"></tbody>
+    </table>
+  </div>
+  <p class="tickets-message" id="ticketsEmpty" hidden>تیکتی مطابق جست‌وجو پیدا نشد.</p>
+  <p class="tickets-message tickets-error" id="ticketsError" role="alert" hidden></p>
+  <div class="ticket-pagination" aria-label="صفحه‌بندی">
+  <button class="ticket-toolbar-btn" type="button" id="previousPage" disabled>قبلی</button>
+  <span id="pageInfo" aria-live="polite"></span>
+  <button class="ticket-toolbar-btn" type="button" id="nextPage" disabled>بعدی</button>
+</div>
+
+</section>
+<dialog id="ticketDialog" class="ticket-dialog">
+  <div class="ticket-dialog-heading">
+    <div><span class="ticket-dialog-id" id="ticketDetailsId"></span><h2 id="ticketDialogTitle">جزئیات تیکت</h2></div>
+    <button type="button" class="ticket-close-btn" data-close-dialog aria-label="بستن">×</button>
+  </div>
+  <form id="ticketForm">
+    <div class="ticket-form-grid">
+      <div class="ticket-form-field ticket-form-wide"><label for="ticketTitle">عنوان</label><input id="ticketTitle" name="title" maxlength="200" required></div>
+      <div class="ticket-form-field ticket-form-wide"><label for="ticketDescription">توضیحات</label><textarea id="ticketDescription" name="description" rows="5" maxlength="4000" required></textarea></div>
+      <div class="ticket-form-field"><label for="ticketPriority">اولویت</label><select id="ticketPriority" name="priority"><option value="Low">کم</option><option value="Normal">عادی</option><option value="High">زیاد</option><option value="Critical">بحرانی</option></select></div>
+      <div class="ticket-form-field"><label for="ticketCategory">دسته‌بندی</label><select id="ticketCategory" name="category"><option value="Other">سایر</option><option value="Hardware">سخت‌افزار</option><option value="Software">نرم‌افزار</option><option value="Network">شبکه</option></select></div>
+    </div>
+    <div class="ticket-dialog-actions">
+      <button class="ticket-secondary-btn" type="button" data-close-dialog>بستن</button>
+      <button class="ticket-primary-btn" type="submit" id="saveTicket">ذخیره</button>
+    </div>
+  </form>
+  <section id="ticketManagement" class="ticket-management" hidden>
+    <p id="ticketMetadata"></p>
+      <form class="ticket-inline-form" id="statusForm">
+        <div class="ticket-form-field"><label for="ticketStatus">وضعیت</label><select id="ticketStatus" name="status"><option value="Open">باز</option><option value="InProgress">در حال بررسی</option><option value="Closed">بسته</option></select></div>
+        <button type="submit" class="ticket-secondary-btn">ثبت وضعیت</button>
+      </form>
+  </section>
+  <p class="ticket-form-error" id="ticketDialogError" role="alert" hidden></p>
+</dialog>
+
+
+  </main>
+
+  <script src="./js/demo.js" defer></script>
+  <script src="./js/script.js" defer></script>
+
+  <script src="./js/tickets.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,143 @@
+# VS Code REST Client. Run requests in order using one cookie jar.
+# Enable rest-client.rememberCookies. Use the same hostname throughout.
+# Set HelpDesk__AdminPassword and HelpDesk__ExamplePassword in the editor process
+# environment. Use a throwaway database and a fresh technician username.
+@base = http://localhost:8000
+@adminPassword = {{$processEnv HelpDesk__AdminPassword}}
+@examplePassword = {{$processEnv HelpDesk__ExamplePassword}}
+
+### 401 when signed out
+GET {{base}}/api/tickets
+
+### Anonymous token (sets the anti-forgery cookie)
+# @name anonymousCsrf
+GET {{base}}/api/auth/csrf
+
+### Start the admin session
+# @name signIn
+POST {{base}}/api/auth/login
+Content-Type: application/json
+X-CSRF-TOKEN: {{anonymousCsrf.response.body.$.token}}
+
+{"username":"admin","password":"{{adminPassword}}"}
+
+### Authenticated token (refresh after login)
+# @name csrf
+GET {{base}}/api/auth/csrf
+
+### Current identity
+GET {{base}}/api/auth/me
+
+### Add a technician
+# @name technician
+POST {{base}}/api/users
+Content-Type: application/json
+X-CSRF-TOKEN: {{csrf.response.body.$.token}}
+
+{"username":"sample-tech","password":"{{examplePassword}}","fullName":"Sample Technician","site":"IT","role":"Technician"}
+
+### Add an employee
+# @name employee
+POST {{base}}/api/users
+Content-Type: application/json
+X-CSRF-TOKEN: {{csrf.response.body.$.token}}
+
+{"username":"sample-employee","password":"{{examplePassword}}","fullName":"Sample Employee","site":"Finance","role":"Employee"}
+
+### List active technicians
+GET {{base}}/api/users/technicians
+
+### Update the employee profile as admin
+PUT {{base}}/api/users/{{employee.response.body.$.id}}
+Content-Type: application/json
+X-CSRF-TOKEN: {{csrf.response.body.$.token}}
+
+{"fullName":"Sample Employee","site":"Accounting","isActive":true}
+
+### Create a ticket for the employee (201, Open, UTC timestamps)
+# @name created
+POST {{base}}/api/tickets
+Content-Type: application/json
+X-CSRF-TOKEN: {{csrf.response.body.$.token}}
+
+{"title":"Printer paper jam","description":"The finance printer cannot feed paper.","priority":"Normal","category":"Hardware","requesterId":{{employee.response.body.$.id}}}
+
+### Read the ticket
+GET {{base}}/api/tickets/{{created.response.body.$.id}}
+
+### Search, filter, and paginate
+GET {{base}}/api/tickets?search=printer&status=Open&category=Hardware&page=1&pageSize=10
+
+### Update the ticket
+# @name edited
+PUT {{base}}/api/tickets/{{created.response.body.$.id}}
+Content-Type: application/json
+X-CSRF-TOKEN: {{csrf.response.body.$.token}}
+
+{"title":"Printer paper jam in finance","priority":"High","version":"{{created.response.body.$.version}}"}
+
+### 409 stale version
+PUT {{base}}/api/tickets/{{created.response.body.$.id}}
+Content-Type: application/json
+X-CSRF-TOKEN: {{csrf.response.body.$.token}}
+
+{"title":"This write should conflict","version":"{{created.response.body.$.version}}"}
+
+### 400 when assigned to an employee
+PUT {{base}}/api/tickets/{{created.response.body.$.id}}/assign
+Content-Type: application/json
+X-CSRF-TOKEN: {{csrf.response.body.$.token}}
+
+{"assigneeId":{{employee.response.body.$.id}},"version":"{{edited.response.body.$.version}}"}
+
+### Assign to a technician
+# @name assigned
+PUT {{base}}/api/tickets/{{created.response.body.$.id}}/assign
+Content-Type: application/json
+X-CSRF-TOKEN: {{csrf.response.body.$.token}}
+
+{"assigneeId":{{technician.response.body.$.id}},"version":"{{edited.response.body.$.version}}"}
+
+### Start work
+# @name working
+PUT {{base}}/api/tickets/{{created.response.body.$.id}}/status
+Content-Type: application/json
+X-CSRF-TOKEN: {{csrf.response.body.$.token}}
+
+{"status":"InProgress","version":"{{assigned.response.body.$.version}}"}
+
+### Close the ticket
+# @name closed
+PUT {{base}}/api/tickets/{{created.response.body.$.id}}/status
+Content-Type: application/json
+X-CSRF-TOKEN: {{csrf.response.body.$.token}}
+
+{"status":"Closed","version":"{{working.response.body.$.version}}"}
+
+### 400 blank title
+POST {{base}}/api/tickets
+Content-Type: application/json
+X-CSRF-TOKEN: {{csrf.response.body.$.token}}
+
+{"title":" ","description":"Description","priority":"Normal"}
+
+### 400 unknown priority
+POST {{base}}/api/tickets
+Content-Type: application/json
+X-CSRF-TOKEN: {{csrf.response.body.$.token}}
+
+{"title":"Printer","description":"Description","priority":"Urgent"}
+
+### 404 nonexistent ticket
+GET {{base}}/api/tickets/2147483647
+
+### Delete the sample ticket
+DELETE {{base}}/api/tickets/{{created.response.body.$.id}}?version={{closed.response.body.$.version}}
+X-CSRF-TOKEN: {{csrf.response.body.$.token}}
+
+### Sign out
+POST {{base}}/api/auth/logout
+X-CSRF-TOKEN: {{csrf.response.body.$.token}}
+
+### 401 after logout
+GET {{base}}/api/auth/me

@@ -1,0 +1,50 @@
+@model bool
+@{
+    var dialogClass = Model ? "portal-dialog" : "ticket-dialog";
+    var headingClass = Model ? "portal-dialog-head" : "ticket-dialog-heading";
+    var fieldClass = Model ? "portal-field ticket-form-wide" : "ticket-form-field ticket-form-wide";
+}
+<dialog id="ticketDialog" class="@dialogClass">
+  <div class="@headingClass">
+    <div><span class="ticket-dialog-id" id="ticketDetailsId"></span><h2 id="ticketDialogTitle">جزئیات تیکت</h2></div>
+    <button type="button" class="ticket-close-btn" data-close-dialog aria-label="بستن">×</button>
+  </div>
+  <form id="ticketForm">
+    <div class="ticket-form-grid">
+      <div class="@fieldClass"><label for="ticketTitle">عنوان</label><input id="ticketTitle" name="title" maxlength="200" required></div>
+      <div class="@fieldClass"><label for="ticketDescription">توضیحات</label><textarea id="ticketDescription" name="description" rows="5" maxlength="4000" required></textarea></div>
+      <div class="ticket-form-field"><label for="ticketPriority">اولویت</label><select id="ticketPriority" name="priority"><option value="Low">کم</option><option value="Normal">عادی</option><option value="High">زیاد</option><option value="Critical">بحرانی</option></select></div>
+      <div class="ticket-form-field"><label for="ticketCategory">دسته‌بندی</label><select id="ticketCategory" name="category"><option value="Other">سایر</option><option value="Hardware">سخت‌افزار</option><option value="Software">نرم‌افزار</option><option value="Network">شبکه</option></select></div>
+      @if (User.IsInRole("Admin"))
+      {
+        <div class="ticket-form-field" id="requesterField"><label for="ticketRequester">درخواست‌دهنده</label><select id="ticketRequester" name="requesterId"><option value="">حساب خودم</option></select></div>
+      }
+    </div>
+    <div class="ticket-dialog-actions">
+      <button class="ticket-secondary-btn" type="button" data-close-dialog>بستن</button>
+      <button class="ticket-primary-btn" type="submit" id="saveTicket">ذخیره</button>
+    </div>
+  </form>
+  <section id="ticketManagement" class="ticket-management" hidden>
+    <p id="ticketMetadata"></p>
+    @if (User.IsInRole("Admin"))
+    {
+      <form class="ticket-inline-form" id="assignForm">
+        <div class="ticket-form-field"><label for="ticketAssignee">کارشناس مسئول</label><select id="ticketAssignee" name="assigneeId"><option value="">بدون کارشناس</option></select></div>
+        <button type="submit" class="ticket-secondary-btn">ثبت ارجاع</button>
+      </form>
+    }
+    @if (!User.IsInRole("Employee"))
+    {
+      <form class="ticket-inline-form" id="statusForm">
+        <div class="ticket-form-field"><label for="ticketStatus">وضعیت</label><select id="ticketStatus" name="status"><option value="Open">باز</option><option value="InProgress">در حال بررسی</option><option value="Closed">بسته</option></select></div>
+        <button type="submit" class="ticket-secondary-btn">ثبت وضعیت</button>
+      </form>
+    }
+    @if (User.IsInRole("Admin"))
+    {
+      <button type="button" class="ticket-secondary-btn ticket-danger-text" id="deleteTicket">حذف تیکت</button>
+    }
+  </section>
+  <p class="ticket-form-error" id="ticketDialogError" role="alert" hidden></p>
+</dialog>

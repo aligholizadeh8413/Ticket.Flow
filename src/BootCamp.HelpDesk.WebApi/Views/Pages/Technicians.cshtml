@@ -1,0 +1,40 @@
+@{ ViewData["Title"] = "کارشناسان"; }
+<section class="content-wrapper tickets-page">
+  <div class="tickets-header">
+    <div><h1>مدیریت حساب‌ها</h1><p>افزودن و مدیریت حساب کارشناسان و کارمندان</p></div>
+    <button class="ticket-primary-btn" id="createAccount" type="button">حساب جدید</button>
+  </div>
+  <div class="account-tabs" aria-label="نوع حساب">
+    <button class="ticket-toolbar-btn" type="button" aria-pressed="true" data-user-role="Technician">کارشناسان</button>
+    <button class="ticket-toolbar-btn" type="button" aria-pressed="false" data-user-role="Employee">کارمندان</button>
+  </div>
+  <div class="tickets-table-wrap">
+    <table class="tickets-table">
+      <thead><tr><th>نام کامل</th><th>نام کاربری</th><th>واحد سازمانی</th><th>وضعیت</th><th>عملیات</th></tr></thead>
+      <tbody id="userRows"></tbody>
+    </table>
+  </div>
+  <p class="tickets-message" id="emptyUsers" hidden>حسابی ثبت نشده است.</p>
+  <p class="tickets-error" id="accountsError" role="alert" hidden></p>
+</section>
+<dialog class="ticket-dialog" id="userDialog">
+  <div class="ticket-dialog-heading">
+    <h2 id="userDialogTitle">حساب جدید</h2>
+    <button type="button" class="ticket-close-btn" data-close-dialog aria-label="بستن">×</button>
+  </div>
+  <form id="userForm">
+    <div class="ticket-form-grid">
+      <div class="ticket-form-field"><label for="userFullName">نام کامل</label><input id="userFullName" name="fullName" required maxlength="100"></div>
+      <div class="ticket-form-field"><label for="userSite">واحد سازمانی</label><input id="userSite" name="site" required maxlength="100"></div>
+      <div class="ticket-form-field" id="usernameField"><label for="userUsername">نام کاربری (حروف انگلیسی یا عدد)</label><input id="userUsername" name="username" dir="ltr" required minlength="3" maxlength="40" pattern="[a-zA-Z0-9._\-]+" autocomplete="off"></div>
+      <div class="ticket-form-field" id="passwordField"><label for="userPassword">رمز عبور اولیه (حداقل ۱۲ کاراکتر)</label><input id="userPassword" name="password" dir="ltr" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></div>
+      <div class="ticket-form-field" id="activeField" hidden><label for="userActive">وضعیت حساب</label><select id="userActive" name="isActive"><option value="true">فعال</option><option value="false">غیرفعال</option></select></div>
+    </div>
+    <p class="ticket-form-error" id="userError" role="alert" hidden></p>
+    <div class="ticket-dialog-actions">
+      <button class="ticket-secondary-btn" type="button" data-close-dialog>انصراف</button>
+      <button class="ticket-primary-btn" type="submit">ذخیره</button>
+    </div>
+  </form>
+</dialog>
+@section Scripts { <script src="/js/accounts.js" defer></script> }

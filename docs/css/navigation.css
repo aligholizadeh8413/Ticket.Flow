@@ -1,0 +1,186 @@
+/* Navigation only. Existing page styles and theme controls stay in style.css. */
+.an-layout {
+  --an-width: 220px; --an-rail: 64px; --an-secondary: 218px;
+  --an-bg: #fff; --an-text: #757575; --an-heading: #202020;
+  --an-hover: #f5f5f5; --an-active: #f4f4f4; --an-line: #e9e9e9;
+  --an-avatar: #eeeeec; --an-shadow: 0 8px 28px #00000012;
+  --an-offset: var(--an-width);
+}
+[data-theme="dark"] .an-layout {
+  --an-bg: #141414; --an-text: #939393; --an-heading: #eeeeee;
+  --an-hover: #222; --an-active: #2c2c2c; --an-line: #303030;
+  --an-avatar: #303030; --an-shadow: 0 8px 28px #0006;
+}
+.an-layout.an-has-settings { --an-width: 64px; --an-offset: calc(var(--an-rail) + var(--an-secondary)); }
+html .an-layout > .main-content {
+  width: calc(100% - var(--an-offset));
+  margin: 0; margin-inline-start: var(--an-offset);
+}
+html .an-layout > .main-content > .header {
+  left: auto; right: auto;
+  inset-inline-start: var(--an-offset); inset-inline-end: 0;
+}
+.an-shell { position: fixed; inset-block: 0; inset-inline-start: 0; z-index: 950; display: flex; color: var(--an-text); }
+.an-primary { width: var(--an-width); height: 100dvh; display: flex; flex-direction: column; background: var(--an-bg); border-inline-end: 1px solid var(--an-line); transition: width .22s ease; }
+.an-shell *, .an-shell *::before, .an-shell *::after { box-sizing: border-box; }
+.an-shell a { text-decoration: none; }
+.an-shell button { font-family: inherit; cursor: pointer; }
+.an-shell svg { width: 18px; height: 18px; flex: 0 0 18px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.an-brand { height: 76px; flex: 0 0 76px; display: flex; align-items: center; padding-inline: 18px; }
+.an-shell .Aiodesk-navbar-logo { display: inline-flex; align-items: center; gap: 10px; color: var(--an-heading); direction: ltr; }
+.an-shell .Aiodesk-logo-text { font-family: Inter, Arial, sans-serif; font-size: 19px; font-weight: 700; letter-spacing: -.6px; }
+.an-shell .Aiodesk-logo-icon { display: grid; grid-template-columns: repeat(2, 10px); gap: 3px; width: 28px; height: 28px; padding: 2px; flex: 0 0 28px; transform: rotate(-8deg); }
+.an-shell .Aiodesk-logo-icon span { background: #242424; border-radius: 3px; }
+.an-shell .Aiodesk-logo-icon span:nth-child(2), .an-shell .Aiodesk-logo-icon span:nth-child(3) { background: #8b8b8b; }
+[data-theme="dark"] .an-shell .Aiodesk-logo-icon span { background: #f1f1f1; }
+[data-theme="dark"] .an-shell .Aiodesk-logo-icon span:nth-child(2), [data-theme="dark"] .an-shell .Aiodesk-logo-icon span:nth-child(3) { background: #777; }
+.an-links { overflow-y: auto; min-height: 0; flex: 1; padding: 0 12px 12px; scrollbar-width: thin; scrollbar-color: var(--an-line) transparent; }
+.an-shell .an-item { display: flex; align-items: center; gap: 10px; min-height: 36px; width: 100%; padding: 8px 10px; margin: 2px 0; border: 0; border-radius: 6px; color: var(--an-text); background: transparent; font-size: 12px; font-weight: 500; line-height: 20px; text-align: start; transition: background .15s, color .15s; }
+.an-shell .an-item:hover { background: var(--an-hover); color: var(--an-heading); }
+.an-shell .an-item.is-active { background: var(--an-active); color: var(--an-heading); font-weight: 600; }
+.an-shell :is(a,button):focus-visible { outline: 2px solid var(--an-text); outline-offset: 2px; }
+.an-label { white-space: nowrap; }
+html[lang="fa"] .an-shell .an-item { font-weight: 600; }
+.an-more { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--an-line); }
+.an-plus { margin-inline-start: auto; font-size: 17px; font-weight: 400; }
+.an-more-links { padding-inline-start: 12px; animation: an-reveal .18s ease; }
+.an-more-links .an-item { font-size: 11px; padding-inline: 8px; }
+.an-more-links svg { display: block; width: 16px; height: 16px; flex-basis: 16px; }
+.an-bottom { flex: 0 0 auto; padding: 10px 12px 14px; }
+.an-account { position: relative; margin-top: 12px; }
+.an-profile { display: flex; align-items: center; gap: 9px; width: 100%; padding: 9px; border: 1px solid var(--an-line); border-radius: 9px; background: var(--an-bg); color: var(--an-heading); text-align: start; }
+.an-avatar { position: relative; display: grid; place-items: center; width: 30px; height: 30px; flex: 0 0 30px; border-radius: 50%; background: var(--an-avatar); }
+.an-account-text { min-width: 0; flex: 1; }
+.an-account-text strong, .an-secondary-account strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; font-weight: 600; line-height: 18px; }
+.an-account-text small, .an-secondary-account small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--an-text); font-size: 10px; line-height: 17px; }
+.an-dots { font-size: 19px; color: var(--an-text); }
+.an-profile-menu { position: absolute; inset-inline-start: 0; bottom: calc(100% + 8px); width: 190px; padding: 6px; background: var(--an-bg); border: 1px solid var(--an-line); border-radius: 9px; box-shadow: var(--an-shadow); z-index: 5; animation: an-reveal .18s ease; }
+.an-shell [hidden] { display: none !important; }
+.an-secondary { width: var(--an-secondary); height: 100dvh; background: var(--an-bg); border-inline-end: 1px solid var(--an-line); display: flex; flex-direction: column; animation: an-reveal .22s ease; }
+.an-secondary-head { height: 76px; flex: 0 0 76px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; font-size: 12px; color: var(--an-heading); }
+.an-secondary-head svg { color: var(--an-text); width: 15px; }
+.an-settings-links { padding: 0 12px; flex: 1; overflow-y: auto; }
+.an-secondary-account { padding: 18px; color: var(--an-heading); }
+/* One state model: persisted pin + temporary pointer/keyboard preview. */
+.an-layout { --an-edge:8px; --an-width:64px; --an-offset:80px; }
+.an-layout.an-has-settings { --an-width:64px; --an-offset:calc(80px + var(--an-secondary)); }
+html[data-nav-pinned="true"] .an-layout { --an-width:220px; --an-offset:236px; }
+html[data-nav-pinned="true"] .an-layout.an-has-settings { --an-offset:calc(236px + var(--an-secondary)); }
+.an-shell { inset-block:8px; inset-inline-start:8px; height:calc(100dvh - 16px); border:0; border-radius:16px; }
+.an-primary { width:64px; height:100%; border:0; border-radius:16px; position:relative; z-index:2; flex-shrink:0; }
+.an-secondary { height:100%; border:0; border-radius:0 16px 16px 0; animation:none; }
+html[dir="rtl"] .an-secondary { border-radius:16px 0 0 16px; }
+.an-settings-mode .an-primary { border-start-end-radius:0; border-end-end-radius:0; }
+.an-primary .an-links, .an-primary .an-bottom { padding-inline:10px; }
+.an-primary .an-item { justify-content:center; padding-inline:0; }
+.an-primary :is(.an-label,.Aiodesk-logo-text,.an-account-text,.an-dots,.an-plus) { display:none; }
+.an-primary .an-profile { justify-content:center; padding:6px; border:0; }
+.an-brand { position:relative; height:76px; align-items:center; padding:0 18px; }
+.an-pin { display:none; position:absolute; inset-inline-end:10px; top:24px; width:26px; height:26px; padding:0; place-items:center; border:0; border-radius:6px; background:transparent; color:var(--an-text); }
+.an-pin:hover { background:var(--an-hover); color:var(--an-heading); }
+.an-pin svg { width:15px; height:15px; transform:rotate(35deg); }
+.an-pin[aria-pressed="true"] svg { transform:none; }
+html:is([data-nav-pinned="true"],[data-nav-peek="true"]) .an-primary { width:220px; box-shadow:var(--an-shadow); }
+html:is([data-nav-pinned="true"],[data-nav-peek="true"]) .an-primary .an-links,
+html:is([data-nav-pinned="true"],[data-nav-peek="true"]) .an-primary .an-bottom { padding-inline:12px; }
+html:is([data-nav-pinned="true"],[data-nav-peek="true"]) .an-primary .an-item { justify-content:flex-start; padding-inline:10px; }
+html:is([data-nav-pinned="true"],[data-nav-peek="true"]) .an-primary :is(.an-label,.Aiodesk-logo-text,.an-account-text,.an-dots,.an-plus) { display:block; }
+html:is([data-nav-pinned="true"],[data-nav-peek="true"]) .an-primary .an-profile { justify-content:flex-start; padding:9px; border:1px solid var(--an-line); }
+html:is([data-nav-pinned="true"],[data-nav-peek="true"]) .an-pin { display:grid; }
+/* Hover expansion overlays content rather than shifting the whole page. */
+html[data-nav-pinned="false"][data-nav-peek="true"] .an-secondary { margin-inline-start:-156px; }
+.an-shell .an-solid-icon, .an-shell .an-solid-icon path { fill:currentColor; stroke:none; }
+.an-primary .an-more-links { animation:an-reveal .18s ease; }
+@keyframes an-reveal { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }
+@media(max-width:760px) {
+  html .an-layout, html .an-layout.an-has-settings { --an-offset:80px; }
+  .an-secondary { width:min(218px,calc(100vw - 80px)); box-shadow:var(--an-shadow); }
+  .an-secondary.mobile-closed { display:none; }
+  html:is([data-nav-pinned="true"],[data-nav-peek="true"]) .an-settings-mode .an-secondary { display:none; }
+}
+/* Do not animate initial hydration or a full-page navigation. */
+html:not(.an-ready) .an-shell *, html:not(.an-ready) .an-layout > .main-content,
+html:not(.an-ready) .an-layout > .main-content > .header { transition:none!important; animation:none!important; }
+@media(prefers-reduced-motion:reduce) { .an-shell *, .an-layout > .main-content { transition:none!important; animation:none!important; } }
+
+/* Navigation always dark */
+html .an-layout {
+  --an-bg: #141414;
+  --an-text: #939393;
+  --an-heading: #eeeeee;
+  --an-hover: #222222;
+  --an-active: #2c2c2c;
+  --an-line: #303030;
+  --an-avatar: #303030;
+  --an-shadow: 0 8px 28px #0006;
+}
+
+.an-shell {
+  color-scheme: dark;
+}
+
+/* Logo in both page themes */
+html .an-shell .Aiodesk-logo-icon span {
+  background: #f1f1f1;
+}
+
+html .an-shell .Aiodesk-logo-icon span:nth-child(2),
+html .an-shell .Aiodesk-logo-icon span:nth-child(3) {
+  background: #777777;
+}
+
+.an-settings-mode .an-primary {
+  border-inline-end: 0;
+}
+
+.an-settings-mode .an-primary::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block: 25px;
+  width: 1px;
+  background: #282828;
+  pointer-events: none;
+}
+
+/* Settings search belongs to the secondary navigation, above General. */
+.an-settings-search {
+  display: flex; align-items: center; gap: 7px;
+  min-width: 0; margin: 0 0 12px; padding: 7px 8px;
+  border: 1px solid var(--an-line); border-radius: 7px;
+  background: var(--an-hover); color: var(--an-text);
+}
+.an-settings-search:focus-within { outline: 2px solid var(--an-text); outline-offset: 2px; }
+.an-settings-search input {
+  width: 100%; min-width: 0; padding: 0; border: 0; outline: 0;
+  font: inherit; font-size: 12px; line-height: 24px;
+  background: transparent; color: var(--an-heading);
+}
+.an-settings-search input::placeholder { color: var(--an-text); opacity: 1; }
+.an-settings-search input::-webkit-search-cancel-button { display: none; }
+.an-settings-search button {
+  display: grid; place-items: center; flex: 0 0 24px;
+  width: 24px; height: 24px; padding: 0; border: 0; border-radius: 4px;
+  background: transparent; color: var(--an-text);
+}
+.an-settings-search button:hover { color: var(--an-heading); background: var(--an-active); }
+
+/* Reserve real space for header actions when the secondary nav is open. */
+html .an-layout.an-has-settings > .main-content > .header {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px;
+}
+.an-layout.an-has-settings .header > .search-sec {
+  position: static; transform: none; width: 100%; max-width: 430px;
+  min-width: 0; justify-self: center; box-sizing: border-box;
+}
+.an-layout.an-has-settings .header > .search-sec .search-input { min-width: 0; }
+.an-layout.an-has-settings .header > .header-right { margin: 0; flex-shrink: 0; }
+@media (max-width: 1000px) {
+  html .an-layout.an-has-settings > .main-content > .header {
+    grid-template-columns: minmax(0, 1fr); height: auto;
+    gap: 10px; padding: 10px 12px;
+  }
+  .an-layout.an-has-settings .header > .search-sec { max-width: none; }
+  .an-layout.an-has-settings .header > .header-right { justify-content: flex-end; flex-wrap: wrap; }
+  html .an-layout.an-has-settings > .main-content { padding-top: 154px; }
+}

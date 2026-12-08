@@ -1,0 +1,25 @@
+[hidden] { display: none !important; }
+.an-links button.an-item { border: 0; background: transparent; text-align: start; width: 100%; }
+.header .search-input:disabled { opacity: 1; cursor: default; }
+.popover-btn { display: inline-flex; align-items: center; justify-content: center; padding: 8px; }
+.popover-btn svg { width: 22px; height: 22px; fill: currentColor; }
+.popover-btn .puchipuchi_een { fill: currentColor; }
+.ticket-primary-btn svg { width: 18px; height: 18px; vertical-align: middle; }
+.ticket-pagination, .ticket-inline-form { display: flex; padding-block: 14px; align-items: end; gap: 12px; flex-wrap: wrap; }
+.ticket-management { display: grid; gap: 12px; margin-block: 16px; }
+.ticket-management p { margin: 0; line-height: 1.8; }
+.ticket-danger-text { color: #e05c5c !important; justify-self: start; }
+.ticket-menu input, .ticket-inline-form select { max-width: 100%; }
+.ticket-menu input { padding: .5rem; border: 1px solid var(--ticket-border, #8886); border-radius: 6px; background: transparent; color: inherit; }
+.ticket-management select { min-width: 11rem; }
+#ticketDialog { max-height: 90dvh; overflow-y: auto; }
+#ticketDialog form { margin: 0; }
+#ticketDialog .ticket-form-grid { padding: 12px 0; }
+#ticketDialog .portal-field { min-width: 0; }
+.portal-header-actions { flex-wrap: wrap; }
+.account-form { max-width: 600px; margin-block: 20px; }
+.account-form button { margin-block: 14px; }
+.account-tabs { display: flex; gap: 8px; margin-block: 18px; }
+.account-tabs [aria-pressed="true"] { outline: 1px solid currentColor; }
+@font-face { font-family: HelpDeskRokh; src: url("../fonts/rokh/Rokh-Medium.ttf") format("truetype"); font-display: swap; }
+.login-page, .login-page input, .login-page button { font-family: HelpDeskRokh, sans-serif !important; }

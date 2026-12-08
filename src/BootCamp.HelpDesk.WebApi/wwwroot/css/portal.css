@@ -1,0 +1,1026 @@
+/* =========================================================
+   Aiodesk Portal
+   ========================================================= */
+
+/* =========================================================
+   Variables — Light Theme (Matching original exactly)
+   ========================================================= */
+:root {
+  /* Base */
+  --pt-bg-card: #fff;
+  --pt-bg-subtle: #f8fafb;
+  --pt-border: #e5e9ed;
+  --pt-border-hover: #d8dde3;
+  --pt-border-subtle: #edf0f2;
+
+  /* Text */
+  --pt-text-heading: #1d2733;
+  --pt-text-body: #1f2933;
+  --pt-text-primary: #000;
+  --pt-text-secondary: #58616a;
+  --pt-text-dim: #78828c;
+  --pt-text-muted: #929ba5;
+  --pt-text-faint: #9aa3ac;
+
+  /* Buttons */
+  --pt-btn-primary-bg: #1b303d;
+  --pt-btn-primary-hover: #19534e;
+  --pt-btn-primary-text: #fff;
+
+  /* Badges */
+  --pt-badge-red-bg: #fdeaea;
+  --pt-badge-red-text: #c44747;
+  --pt-badge-red-border: #f4dada;
+
+  --pt-badge-yellow-bg: #fff3da;
+  --pt-badge-yellow-text: #b98723;
+  --pt-badge-yellow-border: #f7e4bf;
+
+  --pt-badge-blue-bg: #edf5fc;
+  --pt-badge-blue-text: #357bb8;
+  --pt-badge-blue-border: #d7e8f7;
+
+  --pt-badge-green-bg: #eaf8f0;
+  --pt-badge-green-text: #1f8f5b;
+  --pt-badge-green-border: #cfeadd;
+
+  --pt-badge-gray-bg: #f0f2f4;
+  --pt-badge-gray-text: #727d87;
+  --pt-badge-gray-border: #e5e9ed;
+
+  /* Forms & Inputs */
+  --pt-bg-input: #fff;
+  --pt-border-input: #dfe3e7;
+  --pt-text-input: #27323d;
+  --pt-input-focus-border: #789f99;
+  --pt-input-focus-ring: rgba(18, 63, 60, 0.07);
+
+  /* UI Elements */
+  --pt-bg-icon: #f0f2f4;
+  --pt-bg-close: #f2f4f5;
+  --pt-bg-close-hover: #e8ebee;
+
+  /* Shadows & Backdrop */
+  --pt-shadow-card-hover: rgba(15, 23, 42, 0.06);
+  --pt-shadow-dialog: rgba(15, 23, 42, 0.16);
+  --pt-backdrop: rgba(15, 23, 42, 0.45);
+}
+
+/* =========================================================
+   Variables — Dark Theme (Matching tickets.css & dashboard.css)
+   ========================================================= */
+[data-theme="dark"] {
+  /* Base */
+  --pt-bg-card: var(--bg-card);
+  --pt-bg-subtle: var(--bg-subtle);
+  --pt-border: transparent;
+  --pt-border-hover: transparent;
+  --pt-border-subtle: transparent;
+
+  /* Text */
+  --pt-text-heading: var(--text-heading);
+  --pt-text-body: var(--text-body);
+  --pt-text-primary: var(--text-primary);
+  --pt-text-secondary: var(--text-secondary);
+  --pt-text-dim: var(--text-muted);
+  --pt-text-muted: var(--text-muted);
+  --pt-text-faint: var(--text-faint);
+
+  /* Buttons */
+  --pt-btn-primary-bg: var(--bg-inverse);
+  --pt-btn-primary-hover: var(--bg-inverse);
+  --pt-btn-primary-text: var(--text-inverse);
+
+  /* Badges */
+  --pt-badge-red-bg: var(--badge-red-bg);
+  --pt-badge-red-text: var(--badge-red-text);
+  --pt-badge-red-border: transparent;
+
+  --pt-badge-yellow-bg: var(--badge-yellow-bg);
+  --pt-badge-yellow-text: var(--badge-high-text);
+  --pt-badge-yellow-border: transparent;
+
+  --pt-badge-blue-bg: var(--badge-blue-bg);
+  --pt-badge-blue-text: var(--badge-blue-text);
+  --pt-badge-blue-border: transparent;
+
+  --pt-badge-green-bg: rgba(35, 200, 122, 0.14);
+  --pt-badge-green-text: var(--status-open);
+  --pt-badge-green-border: transparent;
+
+  --pt-badge-gray-bg: rgba(255, 255, 255, 0.06);
+  --pt-badge-gray-text: var(--text-muted);
+  --pt-badge-gray-border: transparent;
+
+  /* Forms & Inputs */
+  --pt-bg-input: var(--bg-subtle);
+  --pt-border-input: transparent;
+  --pt-text-input: var(--text-body);
+  --pt-input-focus-border: #3fb8b0;
+  --pt-input-focus-ring: rgba(63, 184, 176, 0.18);
+
+  /* UI Elements */
+  --pt-bg-icon: var(--bg-hover);
+  --pt-bg-close: var(--bg-hover);
+  --pt-bg-close-hover: var(--bg-card);
+
+  /* Shadows & Backdrop */
+  --pt-shadow-card-hover: rgba(0, 0, 0, 0.4);
+  --pt-shadow-dialog: rgba(0, 0, 0, 0.6);
+  --pt-backdrop: rgba(0, 0, 0, 0.65);
+}
+
+/* =========================================================
+   Theme transition
+   ========================================================= */
+:where(
+  .portal-container,
+  .portal-container *,
+  .portal-dialog,
+  .portal-dialog *
+) {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(
+    .portal-container,
+    .portal-container *,
+    .portal-dialog,
+    .portal-dialog *
+  ) {
+    transition: none;
+  }
+}
+
+/* =========================================================
+   Container (Box)
+   ========================================================= */
+
+.portal-container {
+  min-height: calc(100vh - 88px);
+  padding: 22px 26px;
+  border: 1px solid var(--pt-border);
+  border-radius: 16px;
+  background: var(--pt-bg-card);
+  overflow: visible;
+}
+
+/* =========================================================
+   Page Header
+   ========================================================= */
+
+.portal-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 22px;
+  padding: 0;
+}
+
+.portal-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.portal-page-header h1 {
+  margin: 0;
+  color: var(--pt-text-heading);
+  font-size: 18px;
+  font-weight: 650;
+}
+
+.portal-page-subtitle {
+  margin-top: 5px;
+  color: var(--pt-text-muted);
+  font-size: 11px;
+}
+
+/* =========================================================
+   Buttons
+   ========================================================= */
+
+.portal-btn {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 13px;
+  border-radius: 8px;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.1s ease;
+}
+
+.portal-btn svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.portal-btn:active {
+  transform: scale(0.98);
+}
+
+.portal-btn-primary {
+  border: 1px solid var(--pt-btn-primary-bg);
+  background: var(--pt-btn-primary-bg);
+  color: var(--pt-btn-primary-text);
+}
+
+.portal-btn-primary:hover {
+  background: var(--pt-btn-primary-hover);
+}
+
+.portal-btn-ghost {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--pt-text-secondary);
+}
+
+.portal-btn-ghost:hover {
+  background: var(--pt-bg-close);
+  color: var(--pt-text-heading);
+}
+
+.portal-btn-edit {
+  border: 1px solid var(--pt-border-input);
+  background: var(--pt-bg-card);
+  color: var(--pt-text-secondary);
+  padding: 0 11px;
+  min-height: 30px;
+  font-size: 10.5px;
+}
+
+.portal-btn-edit:hover {
+  background: var(--pt-bg-subtle);
+  border-color: var(--pt-border-hover);
+}
+
+/* =========================================================
+   Ticket List
+   ========================================================= */
+
+.portal-ticket-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+}
+
+.portal-ticket-item {
+  width: 100%;
+  padding: 16px 18px;
+  border: 1px solid var(--pt-border);
+  border-radius: 12px;
+  background: var(--pt-bg-subtle);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease,
+    background-color 0.3s ease;
+}
+
+.portal-ticket-item:hover {
+  border-color: var(--pt-border-hover);
+  box-shadow: 0 6px 16px var(--pt-shadow-card-hover);
+}
+
+/* Top row: [ID · Title] ......... [badges] */
+.portal-ticket-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.portal-ticket-title-line {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+
+.portal-ticket-id {
+  flex-shrink: 0;
+  color: var(--pt-text-primary);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.portal-ticket-sep {
+  flex-shrink: 0;
+  color: var(--pt-text-faint);
+  font-size: 14px;
+}
+
+.portal-ticket-title {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--pt-text-body);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.portal-ticket-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* Description */
+.portal-ticket-desc {
+  margin: 10px 0 0;
+  color: var(--pt-text-dim);
+  font-size: 11.5px;
+  line-height: 1.7;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+}
+
+/* Footer: date ......... Edit */
+.portal-ticket-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--pt-border-subtle);
+}
+
+.portal-ticket-date {
+  color: var(--pt-text-muted);
+  font-size: 10.5px;
+  font-weight: 500;
+}
+
+/* =========================================================
+   Badges
+   ========================================================= */
+
+.portal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-transform: lowercase;
+}
+
+.portal-badge::before {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
+
+.portal-status-not-fixed,
+.portal-priority-critical {
+  border-color: var(--pt-badge-red-border);
+  background: var(--pt-badge-red-bg);
+  color: var(--pt-badge-red-text);
+}
+
+.portal-status-pending,
+.portal-priority-high {
+  border-color: var(--pt-badge-yellow-border);
+  background: var(--pt-badge-yellow-bg);
+  color: var(--pt-badge-yellow-text);
+}
+
+.portal-status-in-progress,
+.portal-status-in_progress,
+.portal-priority-normal {
+  border-color: var(--pt-badge-blue-border);
+  background: var(--pt-badge-blue-bg);
+  color: var(--pt-badge-blue-text);
+}
+
+.portal-status-resolved {
+  border-color: var(--pt-badge-green-border);
+  background: var(--pt-badge-green-bg);
+  color: var(--pt-badge-green-text);
+}
+
+.portal-status-closed,
+.portal-priority-low {
+  border-color: var(--pt-badge-gray-border);
+  background: var(--pt-badge-gray-bg);
+  color: var(--pt-badge-gray-text);
+}
+
+/* =========================================================
+   Form
+   ========================================================= */
+
+.portal-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  padding: 24px;
+  border: 1px solid var(--pt-border);
+  border-radius: 14px;
+  background: var(--pt-bg-subtle);
+}
+
+.portal-field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.portal-field label {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--pt-text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.portal-field .required {
+  color: var(--pt-badge-red-text);
+}
+
+.portal-field input,
+.portal-field select,
+.portal-field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--pt-border-input);
+  border-radius: 8px;
+  outline: 0;
+  background: var(--pt-bg-input);
+  color: var(--pt-text-input);
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 12px;
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.portal-field select {
+  height: 40px;
+}
+
+.portal-field textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.6;
+}
+
+.portal-field input:focus,
+.portal-field select:focus,
+.portal-field textarea:focus {
+  border-color: var(--pt-input-focus-border);
+  box-shadow: 0 0 0 3px var(--pt-input-focus-ring);
+}
+
+.portal-field input::placeholder,
+.portal-field textarea::placeholder {
+  color: var(--pt-text-faint);
+}
+
+/* First two fields: full width */
+.portal-form > .portal-field:first-child,
+.portal-form > .portal-field:nth-child(2) {
+  grid-column: 1 / -1;
+}
+
+.portal-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  grid-column: 1 / -1;
+}
+
+.portal-form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  padding-top: 18px;
+  border-top: 1px solid var(--pt-border-subtle);
+}
+
+/* =========================================================
+   Empty State
+   ========================================================= */
+
+.portal-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  padding: 60px 24px;
+  border: 1px solid var(--pt-border);
+  border-radius: 14px;
+  background: var(--pt-bg-subtle);
+}
+
+.portal-empty-icon {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--pt-bg-icon);
+  color: var(--pt-text-faint);
+  margin-bottom: 10px;
+}
+
+.portal-empty-icon svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.portal-empty h2 {
+  margin: 0;
+  color: var(--pt-text-heading);
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.portal-empty p {
+  margin: 0 0 12px;
+  color: var(--pt-text-muted);
+  font-size: 11.5px;
+}
+
+/* =========================================================
+   Success / Error
+   ========================================================= */
+
+.portal-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  padding: 60px 24px;
+  border: 1px solid var(--pt-border);
+  border-radius: 14px;
+  background: var(--pt-bg-subtle);
+}
+
+.portal-message-icon {
+  width: 68px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  margin-bottom: 10px;
+}
+
+.portal-message-icon svg {
+  width: 34px;
+  height: 34px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.portal-message-success {
+  background: var(--pt-badge-green-bg);
+  color: var(--pt-badge-green-text);
+}
+
+.portal-message-error {
+  background: var(--pt-badge-red-bg);
+  color: var(--pt-badge-red-text);
+}
+
+.portal-message h1 {
+  margin: 0;
+  color: var(--pt-text-heading);
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.portal-message p {
+  margin: 0;
+  max-width: 420px;
+  color: var(--pt-text-dim);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.portal-hint {
+  margin-top: 6px;
+  color: var(--pt-text-muted);
+  font-size: 11px;
+}
+
+/* =========================================================
+   Device Info
+   ========================================================= */
+
+.portal-device-card {
+  padding: 8px 24px;
+  border: 1px solid var(--pt-border);
+  border-radius: 14px;
+  background: var(--pt-bg-subtle);
+}
+
+.portal-device-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--pt-border-subtle);
+}
+
+.portal-device-row:last-child {
+  border-bottom: 0;
+}
+
+.portal-device-label {
+  color: var(--pt-text-dim);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.portal-device-value {
+  color: var(--pt-text-body);
+  font-size: 11px;
+  font-weight: 500;
+  text-align: right;
+  word-break: break-all;
+}
+
+/* =========================================================
+   Edit Dialog
+   ========================================================= */
+
+.portal-dialog {
+  width: min(560px, calc(100% - 32px));
+  max-height: min(90vh, 850px);
+  margin: auto;
+  padding: 0;
+  overflow-y: auto;
+  border: 1px solid var(--pt-border);
+  border-radius: 16px;
+  background: var(--pt-bg-card);
+  color: var(--pt-text-body);
+  box-shadow: 0 20px 65px var(--pt-shadow-dialog);
+}
+
+.portal-dialog::backdrop {
+  background: var(--pt-backdrop);
+}
+
+.portal-dialog[open] {
+  animation: portal-dialog-open 0.22s ease-out;
+}
+
+@keyframes portal-dialog-open {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.portal-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px 0;
+}
+
+.portal-dialog-head h2 {
+  margin: 0;
+  color: var(--pt-text-heading);
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.portal-dialog-close {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 7px;
+  background: var(--pt-bg-close);
+  color: var(--pt-text-dim);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.portal-dialog-close:hover {
+  background: var(--pt-bg-close-hover);
+  color: var(--pt-text-heading);
+}
+
+.portal-dialog-close svg {
+  width: 15px;
+  height: 15px;
+}
+
+.portal-dialog-body {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 20px 24px;
+}
+
+.portal-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  padding: 0 24px 20px;
+}
+
+.ticket-dropdown {
+  position: relative;
+}
+
+.ticket-toolbar-btn {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--pt-text-secondary);
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s ease;
+}
+
+.ticket-toolbar-btn:hover,
+.ticket-toolbar-btn[aria-expanded="true"] {
+  background: var(--pt-bg-close);
+}
+
+.ticket-toolbar-btn svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ticket-menu {
+  position: absolute;
+  top: calc(100% + 7px);
+  left: 0;
+  z-index: 80;
+  min-width: 190px;
+  display: none;
+  padding: 7px;
+  border: 1px solid var(--pt-border);
+  border-radius: 10px;
+  background: var(--pt-bg-card);
+  box-shadow: 0 12px 30px var(--pt-shadow-dialog);
+}
+
+.ticket-menu.show {
+  display: block;
+}
+
+.ticket-filters-menu {
+  min-width: 215px;
+  padding: 12px;
+}
+
+.ticket-filters-menu label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--pt-text-dim);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.ticket-filters-menu select {
+  width: 100%;
+  height: 34px;
+  margin-bottom: 13px;
+  padding: 0 9px;
+  border: 1px solid var(--pt-border-input);
+  border-radius: 7px;
+  background: var(--pt-bg-input);
+  color: var(--pt-text-input);
+  font-size: 11px;
+  outline: 0;
+  font-family: "Inter", Arial, sans-serif;
+}
+
+.ticket-filters-menu select:focus {
+  border-color: var(--pt-input-focus-border);
+  box-shadow: 0 0 0 3px var(--pt-input-focus-ring);
+}
+
+.ticket-reset-btn {
+  width: 100%;
+  padding: 9px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--pt-text-secondary);
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 11px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ticket-reset-btn:hover {
+  background: var(--pt-bg-close);
+}
+
+/* =========================================================
+   List & Cards
+   ========================================================= */
+
+.portal-ticket-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+}
+
+/* Filter empty (hidden by default) */
+.portal-filter-empty[hidden] {
+  display: none;
+}
+
+.portal-filter-empty {
+  margin-bottom: 22px;
+}
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+@media (max-width: 1050px) {
+  .portal-container {
+    margin: 16px;
+  }
+}
+
+@media (max-width: 650px) {
+  .portal-container {
+    margin: 12px;
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .portal-page-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .portal-form {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+
+  .portal-row {
+    grid-template-columns: 1fr;
+  }
+
+  .portal-form-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .portal-form-actions .portal-btn {
+    width: 100%;
+  }
+
+  .portal-ticket-top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .portal-ticket-badges {
+    align-self: flex-start;
+  }
+
+  .portal-ticket-title {
+    white-space: normal;
+  }
+}
+
+/* =========================================================
+   RTL & Language Support
+   ========================================================= */
+html[lang="fa"] .portal-page-header h1,
+html[lang="fa"] .portal-page-subtitle,
+html[lang="fa"] .portal-btn,
+html[lang="fa"] .portal-ticket-title,
+html[lang="fa"] .portal-ticket-desc,
+html[lang="fa"] .portal-ticket-date,
+html[lang="fa"] .portal-badge,
+html[lang="fa"] .portal-field label,
+html[lang="fa"] .portal-field input,
+html[lang="fa"] .portal-field select,
+html[lang="fa"] .portal-field textarea,
+html[lang="fa"] .portal-empty h2,
+html[lang="fa"] .portal-empty p,
+html[lang="fa"] .portal-dialog-head h2,
+html[lang="fa"] .ticket-toolbar-btn,
+html[lang="fa"] .ticket-menu {
+  font-family: "Rokh", "Inter", Arial, sans-serif;
+}
+
+html[dir="rtl"] .portal-page-header,
+html[dir="rtl"] .portal-ticket-top,
+html[dir="rtl"] .portal-ticket-footer,
+html[dir="rtl"] .portal-dialog-head {
+  direction: rtl;
+}
+
+html[dir="rtl"] .portal-header-actions {
+  flex-direction: row-reverse;
+}
+
+html[dir="rtl"] .portal-ticket-title-line {
+  flex-direction: row-reverse;
+}
+
+html[dir="rtl"] .portal-ticket-badges {
+  flex-direction: row-reverse;
+}
+
+html[dir="rtl"] .portal-form-actions {
+  flex-direction: row-reverse;
+}
+
+html[dir="rtl"] .portal-dialog-actions {
+  flex-direction: row-reverse;
+}
+
+html[dir="rtl"] .ticket-menu {
+  right: 0;
+  left: auto;
+}
+
+html[dir="rtl"] .portal-device-value {
+  text-align: left;
+}
