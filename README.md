@@ -1,6 +1,6 @@
-# TicketFlow
+# Ticket.Flow
 
-TicketFlow gives teams one place to submit requests, assign work, and track each ticket through resolution. Employees can see what has happened to their own requests, technicians can focus on their assigned work, and administrators can manage the full queue and its users. The web interface is in Persian and uses a right-to-left layout.
+Ticket.Flow gives teams one place to submit requests, assign work, and track each ticket through resolution. Employees can see what has happened to their own requests, technicians can focus on their assigned work, and administrators can manage the full queue and its users. The web interface is in Persian and uses a right-to-left layout.
 
 ## How a ticket moves through the system
 
@@ -20,23 +20,23 @@ The same application serves Razor views and a JSON API. For example, when a tech
 
 | Layer | Responsibility |
 | --- | --- |
-| [Domain](src/BootCamp.HelpDesk.Domain) | Defines users, tickets, roles, and ticket statuses. |
-| [Application](src/BootCamp.HelpDesk.Application) | Defines DTOs and repository contracts. Services apply ticket and access rules. |
-| [Infrastructure](src/BootCamp.HelpDesk.Infrastructure) | Implements repository contracts and owns SQLite, EF Core migrations, and password hashing. |
-| [WebApi](src/BootCamp.HelpDesk.WebApi) | Serves the UI and API, authenticates sessions, and turns application results into HTTP responses. |
+| [Domain](src/Ticket.Flow.Domain) | Defines users, tickets, roles, and ticket statuses. |
+| [Application](src/Ticket.Flow.Application) | Defines DTOs and repository contracts. Services apply ticket and access rules. |
+| [Infrastructure](src/Ticket.Flow.Infrastructure) | Implements repository contracts and owns SQLite, EF Core migrations, and password hashing. |
+| [WebApi](src/Ticket.Flow.WebApi) | Serves the UI and API, authenticates sessions, and turns application results into HTTP responses. |
 
 The server uses cookie-based sessions and requires an anti-forgery token for state-changing requests. SQLite stores users and tickets, with a required requester and an optional technician on each ticket. The project uses .NET 10, ASP.NET Core, EF Core, SQLite, Razor, and vanilla JavaScript.
 
 ## Run locally
 
-Install the **.NET 10 SDK** and open a terminal at the repository root, next to `BootCamp.HelpDesk.sln`. On the first run, supply an initial administrator password of **12–128 characters**.
+Install the **.NET 10 SDK** and open a terminal at the repository root, next to `Ticket.Flow.sln`. On the first run, supply an initial administrator password of **12–128 characters**.
 
 On macOS or Linux:
 
 ```bash
 printf 'Initial admin password: '; IFS= read -rs HelpDesk__AdminPassword; printf '\n'
 export HelpDesk__AdminPassword
-dotnet run --project src/BootCamp.HelpDesk.WebApi
+dotnet run --project src/Ticket.Flow.WebApi
 ```
 
 On Windows PowerShell:
@@ -45,10 +45,10 @@ On Windows PowerShell:
 $env:HelpDesk__AdminPassword = [System.Net.NetworkCredential]::new(
     '', (Read-Host 'Initial admin password' -AsSecureString)
 ).Password
-dotnet run --project src/BootCamp.HelpDesk.WebApi
+dotnet run --project src/Ticket.Flow.WebApi
 ```
 
-Open [http://localhost:8000](http://localhost:8000) and sign in as `admin` with the password you entered. Startup applies pending migrations and creates the administrator if it is missing. From the account management page, create one technician and one employee to try the full workflow. The SQLite database is stored in `src/BootCamp.HelpDesk.WebApi/App_Data/` by default.
+Open [http://localhost:8000](http://localhost:8000) and sign in as `admin` with the password you entered. Startup applies pending migrations and creates the administrator if it is missing. From the account management page, create one technician and one employee to try the full workflow. The SQLite database is stored in `src/Ticket.Flow.WebApi/App_Data/` by default.
 
 ## Try the browser demo
 
@@ -62,10 +62,10 @@ The [Pages workflow](.github/workflows/pages.yml) publishes the `docs/` folder a
 
 ## API and verification
 
-[BootCamp.HelpDesk.http](BootCamp.HelpDesk.http) contains a runnable sequence for login, ticket creation, filtering, updating, assignment, closing, and deletion. It also shows how to obtain the anti-forgery token. For example, an authenticated client can list its open printer tickets with:
+[Ticket.Flow.http](Ticket.Flow.http) contains a runnable sequence for login, ticket creation, filtering, updating, assignment, closing, and deletion. It also shows how to obtain the anti-forgery token. For example, an authenticated client can list its open printer tickets with:
 
 ```http
 GET /api/tickets?search=printer&status=Open&page=1&pageSize=10
 ```
 
-Run `dotnet test` from the repository root. The [integration tests](tests/BootCamp.HelpDesk.Tests) exercise the API against a temporary SQLite database. They cover login and disabled accounts, invalid input, role-based access, assignment, status changes, stale versions, and persistence across a restart.
+Run `dotnet test` from the repository root. The [integration tests](tests/Ticket.Flow.Tests) exercise the API against a temporary SQLite database. They cover login and disabled accounts, invalid input, role-based access, assignment, status changes, stale versions, and persistence across a restart.

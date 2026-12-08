@@ -1,7 +1,7 @@
 "use strict";
 
 // Keep the sample data separate from the real application and other Pages projects.
-const demoKey = "BootCamp.HelpDesk.pages.v1";
+const demoKey = "Ticket.Flow.pages.v1";
 const roles = { Admin: 1, Technician: 2, Employee: 4 };
 const actorRole = document.body.dataset.role;
 const actorId = roles[actorRole];
