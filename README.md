@@ -1,117 +1,71 @@
-# BootCamp.HelpDesk
+# TicketFlow
 
-A small support ticket system for a backend bootcamp. Employees submit and follow their own requests, technicians work on assigned tickets, and an administrator manages all tickets and user accounts. The Persian RTL interface adapts the ticketing, portal, and login templates from AioDesk.
+TicketFlow gives teams one place to submit requests, assign work, and track each ticket through resolution. Employees can see what has happened to their own requests, technicians can focus on their assigned work, and administrators can manage the full queue and its users. The web interface is in Persian and uses a right-to-left layout.
 
-## Features and roles
+## How a ticket moves through the system
 
-| Role | Ticket access | Allowed actions |
+An employee submits a ticket, such as a printer that no longer works. The ticket starts as `Open` with no assignee. An administrator assigns it to an active technician, who can move it to `InProgress` and then `Closed`. Closing records the time in UTC. Only an administrator can reopen a closed ticket.
+
+| Role | Visible tickets | Main actions |
 | --- | --- | --- |
-| Admin | All tickets | Create, edit, assign, change status, reopen, delete, and manage technician and employee accounts |
-| Technician | Assigned tickets | Change status, priority, and category. Edit personal information and password |
-| Employee | Own tickets | Create tickets, edit the title and description while a ticket is open, and edit personal information and password |
+| Employee | Their own requests | Submit tickets and edit the title or description while the ticket is open |
+| Technician | Tickets assigned to them | Update status, priority, and category |
+| Administrator | All tickets | Create, edit, assign, close, reopen, or delete tickets and manage employee and technician accounts |
 
-Each ticket starts open. Moving it to InProgress requires an active assigned technician. Closing records a UTC timestamp. Only the admin can reopen a closed ticket. An active ticket must be reassigned, unassigned if open, or closed before its technician can be deactivated.
+Users can search titles and descriptions and filter the tickets they are allowed to see. The server applies visibility rules before filtering, counting, and paginating. A ticket needs an active assignee to enter `InProgress`. Edits, assignment, status changes, and deletion require the current ticket version. A stale version returns `409 Conflict` so one user cannot silently overwrite another user's changes.
 
-## Stack and architecture
+## How it works
 
-.NET 10, ASP.NET Core MVC and API controllers, Razor Views, EF Core 10, SQLite, Vanilla JavaScript and Fetch, cookie authentication, DataAnnotations, and xUnit.
+The same application serves Razor views and a JSON API. For example, when a technician changes a ticket's status, the browser sends the requested status and ticket version to the API. The controller reads the signed-in user from the session, the service checks the role, assignment, and requested transition, and the repository saves the change to SQLite through EF Core. The response includes the updated ticket and its new version.
 
-| Path | Responsibility |
+| Layer | Responsibility |
 | --- | --- |
-| `src/BootCamp.HelpDesk.Domain` | User and Ticket entities and enums |
-| `src/BootCamp.HelpDesk.Application` | Request and response DTOs, services, rules, and repository contracts |
-| `src/BootCamp.HelpDesk.Infrastructure` | EF Core repositories, SQLite migrations, admin seeding, and password hashing |
-| `src/BootCamp.HelpDesk.WebApi` | API controllers, Razor pages, authentication, filters, and middleware |
-| `tests/BootCamp.HelpDesk.Tests` | Integration scenarios against temporary SQLite databases |
-| `documentation` | Persian learning guides and test report |
-| `BootCamp.HelpDesk.http` | Runnable API examples for VS Code REST Client |
+| [Domain](src/BootCamp.HelpDesk.Domain) | Defines users, tickets, roles, and ticket statuses. |
+| [Application](src/BootCamp.HelpDesk.Application) | Defines DTOs and repository contracts. Services apply ticket and access rules. |
+| [Infrastructure](src/BootCamp.HelpDesk.Infrastructure) | Implements repository contracts and owns SQLite, EF Core migrations, and password hashing. |
+| [WebApi](src/BootCamp.HelpDesk.WebApi) | Serves the UI and API, authenticates sessions, and turns application results into HTTP responses. |
 
-Domain stands alone. Application depends on Domain. Infrastructure implements Application contracts. WebApi composes the services and translates HTTP requests and results. The service and repositories share one scoped DbContext per request.
+The server uses cookie-based sessions and requires an anti-forgery token for state-changing requests. SQLite stores users and tickets, with a required requester and an optional technician on each ticket. The project uses .NET 10, ASP.NET Core, EF Core, SQLite, Razor, and vanilla JavaScript.
 
-SQLite stores users and tickets. The requester is required, the assignee is optional, and both reference Users with restricted deletion. Usernames are normalized and unique. Enum values are stored as strings. Ticket mutations require the current `version` from the last read. A stale version returns 409. Foreign keys, a status check constraint, and assignment triggers protect database integrity.
+## Run locally
 
-## Prerequisites
+Install the **.NET 10 SDK** and open a terminal at the repository root, next to `BootCamp.HelpDesk.sln`. On the first run, supply an initial administrator password of **12–128 characters**.
 
-Install a stable **.NET 10 SDK** from [Microsoft](https://dotnet.microsoft.com/en-us/download/dotnet/10.0). On macOS, use Arm64 for Apple Silicon and x64 for an Intel Mac. SDK 10 can coexist with SDK 11. The project's `global.json` accepts stable newer feature bands within .NET 10. Check `dotnet --version` from the project directory.
-
-The same commands work on macOS, Windows, and Linux. No standalone SQLite server is required.
-
-## Installation and first run
-
-Extract the archive and open a terminal in the folder containing `BootCamp.HelpDesk.sln`.
+On macOS or Linux:
 
 ```bash
-dotnet --version
-dotnet tool restore
-dotnet restore
-dotnet build
-```
-
-Set a private password of **12–128 characters** for the initial `admin` account. On macOS or Linux, this command reads the password without echoing it or putting it in the command history:
-
-```bash
-printf 'Initial admin password: '
-stty -echo
-IFS= read -r HelpDesk__AdminPassword
-stty echo
-printf '\n'
+printf 'Initial admin password: '; IFS= read -rs HelpDesk__AdminPassword; printf '\n'
 export HelpDesk__AdminPassword
+dotnet run --project src/BootCamp.HelpDesk.WebApi
 ```
 
-On Windows PowerShell, use:
+On Windows PowerShell:
 
 ```powershell
 $env:HelpDesk__AdminPassword = [System.Net.NetworkCredential]::new(
     '', (Read-Host 'Initial admin password' -AsSecureString)
 ).Password
-```
-
-Run the application:
-
-```bash
 dotnet run --project src/BootCamp.HelpDesk.WebApi
 ```
 
-Open [localhost:8000](http://localhost:8000) or [127.0.0.1:8000](http://127.0.0.1:8000). Pick one hostname and use it consistently so your browser or HTTP client sends the same cookies. Sign in as `admin` with the password you entered. Create technician and employee accounts from the two tabs on the account management page.
+Open [http://localhost:8000](http://localhost:8000) and sign in as `admin` with the password you entered. Startup applies pending migrations and creates the administrator if it is missing. From the account management page, create one technician and one employee to try the full workflow. The SQLite database is stored in `src/BootCamp.HelpDesk.WebApi/App_Data/` by default.
 
-Startup applies pending migrations and creates the admin only when the account does not exist. You can unset the environment variable after the first successful startup. Changing it later does not reset the stored password. The default database is `src/BootCamp.HelpDesk.WebApi/App_Data/helpdesk.db`. Set `ConnectionStrings__HelpDesk` to use another SQLite file. The localhost HTTP configuration is for local use.
+## Try the browser demo
 
-## Migrations
-
-Manual migration is optional when using normal startup. In the following commands, `DesignTime` skips the runtime seeder; the EF tool still creates and migrates the database:
+The standalone demo in [`docs/`](docs/) uses fictional data and lets visitors switch between the three roles without a password. It runs in the browser and stores demo changes locally. To preview it on your machine, run the following command and open [http://localhost:8080](http://localhost:8080).
 
 ```bash
-dotnet ef migrations list --project src/BootCamp.HelpDesk.Infrastructure --startup-project src/BootCamp.HelpDesk.WebApi -- --environment DesignTime
-dotnet ef database update --project src/BootCamp.HelpDesk.Infrastructure --startup-project src/BootCamp.HelpDesk.WebApi -- --environment DesignTime
+python3 -m http.server 8080 --directory docs
 ```
 
-To add a migration after editing the EF model, run `dotnet ef migrations add MigrationName` with the same project and startup project arguments.
+The [Pages workflow](.github/workflows/pages.yml) publishes the `docs/` folder as a standalone site. Run the full application locally to evaluate authentication, account management, and database persistence.
 
-## API reference
+## API and verification
 
-| Method and route | Purpose |
-| --- | --- |
-| GET `/api/auth/csrf` | Obtain the anti-forgery cookie and request token |
-| POST `/api/auth/login`, POST `/api/auth/logout`, GET `/api/auth/me` | Start, end, or inspect a session |
-| GET/POST `/api/tickets`, GET/PUT/DELETE `/api/tickets/{id}` | List, create, read, edit, and delete tickets |
-| PUT `/api/tickets/{id}/assign` | Set an active technician, or pass `null` to unassign where allowed |
-| PUT `/api/tickets/{id}/status` | Change status with role and assignment checks |
-| GET `/api/tickets/stats` | Count tickets visible to the caller by status |
-| GET/POST `/api/users`, GET/PUT `/api/users/{id}`, GET `/api/users/technicians` | Admin account management |
-| PUT `/api/users/me`, PUT `/api/users/me/password` | Update the caller's profile or password |
+[BootCamp.HelpDesk.http](BootCamp.HelpDesk.http) contains a runnable sequence for login, ticket creation, filtering, updating, assignment, closing, and deletion. It also shows how to obtain the anti-forgery token. For example, an authenticated client can list its open printer tickets with:
 
-For state-changing requests, send the session cookie if signed in, the anti-forgery cookie, and the token in the `X-CSRF-TOKEN` header. Fetch a new token after signing in or out. The supplied HTTP file shows the sequence. API challenges and denials return 401 and 403 with JSON. A ticket outside the caller's scope returns 404.
-
-For a page of tickets, try `/api/tickets?search=printer&status=Open&page=1&pageSize=10`. Filters include priority, category, assignee id, and, for admin, requester id and site. The API returns `items`, `page`, `pageSize`, `totalCount`, and `totalPages`. Page size is limited to 100. `DELETE` takes `version` as a query parameter; update, assignment, and status changes take it in the JSON body.
-
-## Testing
-
-```bash
-dotnet test
+```http
+GET /api/tickets?search=printer&status=Open&page=1&pageSize=10
 ```
 
-The xUnit tests use the real MVC pipeline, authentication cookies, anti-forgery, and file-backed SQLite. They cover the four required acceptance scenarios, role isolation, filtering, pagination, session invalidation, and data persistence after restarting the host. See [the test report](documentation/09-test-report.md) for verified scope.
-
-## UI provenance
-
-The original AioDesk `base.html`, `tickets.html`, `portal.html` and `login.html` were adapted to Razor. Their CSS, SVG navigation icons, login banner and logo, and Rokh font assets were reused. The Fetch flows were rewritten for this API, and unsupported navigation, account recovery, third-party sign-in, and device-specific controls were removed.
+Run `dotnet test` from the repository root. The [integration tests](tests/BootCamp.HelpDesk.Tests) exercise the API against a temporary SQLite database. They cover login and disabled accounts, invalid input, role-based access, assignment, status changes, stale versions, and persistence across a restart.
