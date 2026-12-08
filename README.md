@@ -114,36 +114,4 @@ The xUnit tests use the real MVC pipeline, authentication cookies, anti-forgery,
 
 ## UI provenance
 
-The original AioDesk `base.html`, `tickets.html`, `portal.html` and `login.html` were adapted to Razor. Their CSS, SVG navigation icons, login banner and logo, and Rokh font assets were reused. The Fetch flows were rewritten for this API, and unsupported navigation, account recovery, third-party sign-in, and device-specific controls were removed. See [the file mapping](documentation/07-aiodesk-comparison.md).
-
-## Git
-
-The archive contains the project source. To start a new repository after extracting it:
-
-```bash
-git init -b main
-git add .
-git diff --cached --stat
-git commit -m "Initial BootCamp.HelpDesk project"
-```
-
-Add the remote for your new repository and push when ready. Build outputs, the local database, IDE state, and local environment files are ignored. Keep the EF migration source under version control.
-
-## GitHub Pages demo
-
-The `docs/` folder holds a standalone demo of the ticketing UI. Choose the Admin, Technician, or Employee sample role without entering a password. Try creating a ticket as an employee, assigning it as an admin, and updating its status as a technician. Search, filters, pagination, and light and dark mode are available. Reset the demo to restore the fictional records.
-
-The Pages demo stores its data in the current browser. Role selection is simulated, and real authentication, account management, the ASP.NET Core API, and SQLite are available in the local application described above.
-
-1. Push the project to the `main` branch of your GitHub repository.
-2. In **Settings → Pages**, set **Source** to **GitHub Actions**.
-3. In **Actions**, select **Deploy HelpDesk demo to GitHub Pages** and click **Run workflow** on `main`. Future pushes that change the demo or its workflow deploy automatically.
-4. After the run succeeds, use **Settings → Pages → Visit site** for the public URL. If your account has a custom Pages domain, GitHub may show it here.
-
-To try the Pages demo locally, serve `docs/` with any static HTTP server. For example, with Python 3 installed:
-
-```bash
-python3 -m http.server 8080 --directory docs
-```
-
-Open [localhost:8080](http://localhost:8080). The demo uses relative asset paths and can also be hosted under a repository subpath.
+The original AioDesk `base.html`, `tickets.html`, `portal.html` and `login.html` were adapted to Razor. Their CSS, SVG navigation icons, login banner and logo, and Rokh font assets were reused. The Fetch flows were rewritten for this API, and unsupported navigation, account recovery, third-party sign-in, and device-specific controls were removed.
